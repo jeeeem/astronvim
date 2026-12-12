@@ -1,4 +1,4 @@
-local splash = require("milli").load({ splash = "nvim_fire" })
+local splash = require("milli").load { splash = "nvim_fire" }
 return {
   "folke/snacks.nvim",
   dependencies = { "amansingh-afk/milli.nvim" },

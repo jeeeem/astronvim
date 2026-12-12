@@ -38,7 +38,7 @@ return {
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
         swapfile = false,
-        exrc = true
+        exrc = true,
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
@@ -97,13 +97,14 @@ return {
 
         -- Smart picker
         -- ["<C-p>"] = { function() Snacks.picker.smart() end, desc = "Smart find files" },
-        ["<C-p>"] = { function()
-              require("snacks").picker.files {
-                hidden = vim.tbl_get((vim.uv or vim.loop).fs_stat ".git" or {}, "type") == "directory",
-              }
-            end,
-            desc = "Find files",
-          },
+        ["<C-p>"] = {
+          function()
+            require("snacks").picker.files {
+              hidden = vim.tbl_get((vim.uv or vim.loop).fs_stat ".git" or {}, "type") == "directory",
+            }
+          end,
+          desc = "Find files",
+        },
         ["<Leader>e"] = {
           function()
             local minifiles = require "mini.files"
@@ -174,7 +175,7 @@ return {
       },
 
       t = {
-        ["<Esc>"] = {"<C-\\><C-N>"} -- map <Esc> to exit terminal-mode
+        ["<Esc>"] = { "<C-\\><C-N>" }, -- map <Esc> to exit terminal-mode
       },
 
       v = {
@@ -185,9 +186,9 @@ return {
               local start_line = opts.line1
               local end_line = opts.line2
 
-              local filepath = vim.fn.expand("%:p")
+              local filepath = vim.fn.expand "%:p"
               if filepath == "" then
-                print("No file")
+                print "No file"
                 return
               end
 
@@ -199,18 +200,18 @@ return {
               end
 
               vim.fn.setreg('"', result)
-              vim.fn.setreg('+', result)
+              vim.fn.setreg("+", result)
 
               print("Copied:", result)
             end
 
-            copy_location({
-              line1 = vim.fn.line("v"),
-              line2 = vim.fn.line("."),
-            })
-          end
-        }
-      }
+            copy_location {
+              line1 = vim.fn.line "v",
+              line2 = vim.fn.line ".",
+            }
+          end,
+        },
+      },
     },
   },
 }

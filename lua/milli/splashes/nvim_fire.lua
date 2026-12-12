@@ -22,13 +22,13 @@ local FRAMES, DELAY = 48, 60
 -- letters are its text colour. Other themes: the same ramp built from highlight groups.
 -- Cells store palette indices: 1..15 fire heat, 16 letters.
 local function rgb(c)
-  if type(c) == "string" then return { tonumber(c:sub(2, 3), 16), tonumber(c:sub(4, 5), 16), tonumber(c:sub(6, 7), 16) } end
+  if type(c) == "string" then
+    return { tonumber(c:sub(2, 3), 16), tonumber(c:sub(4, 5), 16), tonumber(c:sub(6, 7), 16) }
+  end
   return c and { math.floor(c / 65536), math.floor(c / 256) % 256, c % 256 }
 end
 local function hl(name, attr) return rgb(vim.api.nvim_get_hl(0, { name = name, link = false })[attr]) end
-local function mix(a, b, t)
-  return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t }
-end
+local function mix(a, b, t) return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t } end
 local function hex(c) return string.format("#%02x%02x%02x", c[1] + 0.5, c[2] + 0.5, c[3] + 0.5) end
 local function theme_colors()
   local ok, rp = pcall(require, "rose-pine.palette")
@@ -37,13 +37,18 @@ local function theme_colors()
   end
   local fallback = { 255, 255, 255 }
   return {
-    hl("Normal", "bg") or { 0, 0, 0 }, hl("DiagnosticHint", "fg") or fallback,
-    hl("DiagnosticError", "fg") or fallback, hl("DiagnosticWarn", "fg") or fallback,
-  }, hl("Normal", "fg") or fallback
+    hl("Normal", "bg") or { 0, 0, 0 },
+    hl("DiagnosticHint", "fg") or fallback,
+    hl("DiagnosticError", "fg") or fallback,
+    hl("DiagnosticWarn", "fg") or fallback,
+  },
+    hl("Normal", "fg") or fallback
 end
 local function theme_palette()
   local stops, letters = theme_colors()
-  for i, c in ipairs(stops) do stops[i] = rgb(c) end
+  for i, c in ipairs(stops) do
+    stops[i] = rgb(c)
+  end
   local p = {}
   for i = 1, 15 do -- spread heat 1..15 evenly across the colour stops
     local t = (i - 1) / 14 * (#stops - 1)
@@ -54,13 +59,16 @@ local function theme_palette()
   return p
 end
 
-local GLYPHS = { "░", "░", "░", "░", "▒", "▒", "▒", "▒", "▓", "▓", "▓", "▓", "▓", "▓", "▓" } -- by heat
+local GLYPHS =
+  { "░", "░", "░", "░", "▒", "▒", "▒", "▒", "▓", "▓", "▓", "▓", "▓", "▓", "▓" } -- by heat
 
 -- word bitmap: letters joined by two blank font columns
 local text, H = {}, #FONT.N
 for r = 1, H do
   local parts = {}
-  for ch in WORD:gmatch "." do parts[#parts + 1] = FONT[ch][r] end
+  for ch in WORD:gmatch "." do
+    parts[#parts + 1] = FONT[ch][r]
+  end
   text[r] = table.concat(parts, "..")
 end
 local cols = #text[1] * 2 + MARGIN * 2
@@ -88,12 +96,16 @@ for x = 1, cols do
 end
 for y = 1, rows do
   heat[y] = {}
-  for x = 1, cols do heat[y][x] = 0 end
+  for x = 1, cols do
+    heat[y][x] = 0
+  end
 end
 
 -- classic DOOM fire: burning floor, heat rises with sideways jitter and random cooling
 local function step()
-  for x = 1, cols do heat[rows][x] = floor[x] - (rng() < 0.3 and 1 or 0) end
+  for x = 1, cols do
+    heat[rows][x] = floor[x] - (rng() < 0.3 and 1 or 0)
+  end
   for y = 1, rows - 1 do
     for x = 1, cols do
       local sx = math.min(cols, math.max(1, x + math.floor(rng() * 3) - 1))
@@ -103,7 +115,9 @@ local function step()
 end
 
 local M, indexed = { cols = cols, rows = DRAWN, delays = {}, frames = {} }, {}
-for _ = 1, rows * 2 do step() end -- warm up so frame 1 is already burning
+for _ = 1, rows * 2 do
+  step()
+end -- warm up so frame 1 is already burning
 for f = 1, FRAMES do
   step()
   local cells = {}
@@ -133,7 +147,9 @@ return setmetatable(M, {
       colors[f] = {}
       for r, runs in ipairs(frame) do
         colors[f][r] = {}
-        for i, run in ipairs(runs) do colors[f][r][i] = { run[1], run[2], p[run[3]], run[4] } end
+        for i, run in ipairs(runs) do
+          colors[f][r][i] = { run[1], run[2], p[run[3]], run[4] }
+        end
       end
     end
     rawset(t, "colors", colors)

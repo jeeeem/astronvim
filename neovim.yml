@@ -24,3 +24,5 @@ globals:
     any: true
   fmt:
     any: true
+  Snacks:
+    any: true
