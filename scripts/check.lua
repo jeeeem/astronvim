@@ -125,7 +125,25 @@ step(function()
   end)
 end)
 
-step(function() vim.cmd.edit(dir .. "/todo.md") end)
+step(function()
+  -- kulala v6.32+ needs a license token to download kulala-core. New machine? Restore it from the
+  -- password manager into this file (chmod 600), or paste it at kulala's prompt once. Never in this repo.
+  local data = require("kulala.cmd.kulala_core_bridge").effective_data_dir()
+  local token = data .. "/license-token"
+  local has_token = vim.env.KULALA_CORE_LICENSE_TOKEN ~= nil or vim.fn.filereadable(token) == 1
+  check(
+    "kulala license token present",
+    has_token,
+    not has_token and ("missing " .. token .. ": restore it from your password manager") or nil
+  )
+  local core_ok = require("kulala.backend").is_up_to_date()
+  check(
+    "kulala-core backend installed and current",
+    core_ok,
+    not core_ok and "open a .http file and send a request to download it" or nil
+  )
+  vim.cmd.edit(dir .. "/todo.md")
+end)
 step(function()
   check("checkmate loads on todo.md", loaded "checkmate.nvim")
   check("diagram.nvim loads on markdown", loaded "diagram.nvim")

@@ -51,7 +51,7 @@ AstroNvim user config. Read this before changing anything; run the check before 
    ```sh
    NVIM_APPNAME=astronvim nvim --headless -c 'luafile scripts/check.lua'
    ```
-   It checks: lazy-loaded plugins stay off at startup; treesitter + LSP attach for Lua, TS, PHP, Python, Markdown, JSON, YAML, Dockerfile; selection, multicursor, `<Esc>`, `*` offset and statusline indicator; winsep, yazi, opencode, overseer, checkmate, diagram; no new warnings and empty `:messages`. Add a check when you add behavior.
+   It checks: lazy-loaded plugins stay off at startup; treesitter + LSP attach for Lua, TS, PHP, Python, Markdown, JSON, YAML, Dockerfile; selection, multicursor, `<Esc>`, `*` offset and statusline indicator; winsep, yazi, opencode, overseer, checkmate, diagram; kulala license token and kulala-core installed; no new warnings and empty `:messages`. Add a check when you add behavior.
 3. **Health** (run inside a real UI, not headless):
    - `:checkhealth vim.deprecated` lists only third-party plugins (none-ls, lazydev, mason-null-ls, nvim-lsp-file-operations, deno-nvim), never files in this repo. `:Lazy` shows no errors.
    - `:checkhealth snacks` errors that are expected here: `Snacks.image` (no kitty/wezterm/ghostty, no `magick`, `gs`, `pdflatex`, "terminal does not support the kitty graphics protocol"). Anything else is new.
@@ -83,7 +83,7 @@ rex send -b "$B" ':qa!'; rex send-key -b "$B" Enter; rex block close "$B"
 
 ## Known issues
 
-- **kulala v8** asks for a license token when a `.http` file is opened; tests don't open one. Options: get a token, pin a pre-v8 version, or switch HTTP client.
+- **kulala needs a license token** (since v6.32; kulala-core went closed-source). It lives in `~/Library/Application Support/kulala-core/license-token` (chmod 600), shared by every nvim config on the machine, backed up in the owner's password manager. **Never put it in this repo (public on GitHub).** New machine: restore that file, or open a `.http` file and paste the token at kulala's prompt once; kulala then downloads kulala-core (~50 MB). `scripts/check.lua` fails until both the token and kulala-core are there.
 - **jdtls** doesn't attach: no JDK installed on this Mac.
 - **Inline images don't show in Rex** (diagram.nvim, image.nvim, snacks.image): Rex's kitty graphics support is incomplete (open Rex bug "image.nvim renders nothing in Rex 1.0.1, works in Ghostty"; Unicode placeholders deferred). Config is fine; they work in Ghostty/kitty/WezTerm. `mmdc` (mermaid) is installed.
 
