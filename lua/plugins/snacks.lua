@@ -1,8 +1,10 @@
-local splash = require("milli").load({ splash = "fire" })
+local splash = require("milli").load({ splash = "nvim_fire" })
 return {
   "folke/snacks.nvim",
   dependencies = { "amansingh-afk/milli.nvim" },
   init = function()
+    -- animate the milli splash over the static header (splash name must match the header above)
+    require("milli").snacks { splash = "nvim_fire", loop = true }
     -- Patch the snacks picker matcher to support fuzzy file:line without
     -- requiring a file extension or path separator.
     -- e.g. `readme:120` fuzzy-matches filenames containing "readme" and jumps to line 120
@@ -284,6 +286,16 @@ return {
     },
   },
   specs = {
+    {
+      -- AstroNvim's dashboard "n" just presses <Leader>n, which astrocore.lua disables:
+      -- the keys then fall through to the dashboard's own "n" again and loop forever.
+      "folke/snacks.nvim",
+      opts = function(_, opts)
+        for _, k in ipairs(vim.tbl_get(opts, "dashboard", "preset", "keys") or {}) do
+          if k.key == "n" then k.action = function() vim.cmd.enew() end end
+        end
+      end,
+    },
     {
       "AstroNvim/astrocore",
       opts = function(_, opts)

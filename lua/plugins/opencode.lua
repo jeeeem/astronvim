@@ -14,25 +14,6 @@
 return {
   "NickvanDyke/opencode.nvim",
   enabled = true,
-  config = function()
-    -- https://github.com/NickvanDyke/opencode.nvim/blob/main/lua/opencode/config.lua
-    vim.g.opencode_opts = {
-      contexts = {
-        ["@this"] = function(context) return context:this() end,
-        ["@buffer"] = function(context) return context:buffer() end,
-        ["@buffers"] = function(context) return context:buffers() end,
-        ["@visible"] = function(context) return context:visible_text() end,
-        ["@diagnostics"] = function(context) return context:diagnostics() end,
-        ["@quickfix"] = function(context) return context:quickfix() end,
-        ["@diff"] = function(context) return context:git_diff() end,
-        ["@grapple"] = function(context) return context:grapple_tags() end,
-      },
-    }
-
-    -- Required for `vim.g.opencode_opts.auto_reload`.
-    vim.o.autoread = true
-  end,
-
   specs = {
     {
       "AstroNvim/astrocore",
@@ -42,15 +23,15 @@ return {
         local prefix = "<Leader>O"
         maps.n[prefix] = { desc = require("astroui").get_icon("OpenCode", 1, true) .. "OpenCode" }
         maps.n[prefix .. "a"] = {
-          function() require("opencode").ask "@cursor: " end,
+          function() require("opencode").ask "@this: " end,
           desc = "Ask about this",
         }
         maps.n[prefix .. "+"] = {
-          function() require("opencode").prompt("@buffer", { append = true }) end,
-          desc = "Add buffer to prompt",
+          function() require("opencode").ask "@buffer " end,
+          desc = "Ask with buffer as context",
         }
         maps.n[prefix .. "e"] = {
-          function() require("opencode").prompt "Explain @cursor and its context" end,
+          function() require("opencode").prompt "Explain @this and its context" end,
           desc = "Explain this code",
         }
         maps.n[prefix .. "s"] = {
@@ -64,8 +45,8 @@ return {
           desc = "Ask about selection",
         }
         maps.v[prefix .. "+"] = {
-          function() require("opencode").prompt("@selection", { append = true }) end,
-          desc = "Add selection to prompt",
+          function() require("opencode").ask "@this " end,
+          desc = "Ask with selection as context",
         }
         maps.v[prefix .. "s"] = {
           function() require("opencode").select() end,

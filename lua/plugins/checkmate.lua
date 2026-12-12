@@ -59,7 +59,7 @@ return {
       },
       [prefix .. "p"] = {
         rhs = "<cmd>Checkmate select_todo<CR>",
-        desc = "Create todo item",
+        desc = "Select todo item",
         modes = { "n", "v" },
       },
       [prefix .. "r"] = {
@@ -145,13 +145,11 @@ return {
         style = function(context)
           local value = context.value:lower()
           if value == "high" then
-            return { fg = "#ff5555", bold = true }
+            return { link = "DiagnosticError" }
           elseif value == "medium" then
-            return { fg = "#ffb86c" }
-          elseif value == "low" then
-            return { fg = "#8be9fd" }
-          else -- fallback
-            return { fg = "#8be9fd" }
+            return { link = "DiagnosticWarn" }
+          else -- low and anything else
+            return { link = "DiagnosticInfo" }
           end
         end,
         get_value = function()
@@ -166,7 +164,7 @@ return {
       -- Example: A @started tag that uses a default date/time string when added
       started = {
         aliases = { "init" },
-        style = { fg = "#9fd6d5" },
+        style = { link = "DiagnosticHint" },
         get_value = function() return tostring(os.date "%m/%d/%y %H:%M") end,
         key = prefix .. "s",
         sort_order = 20,
@@ -174,7 +172,7 @@ return {
       -- Example: A @done tag that also sets the todo item state when it is added and removed
       done = {
         aliases = { "completed", "finished" },
-        style = { fg = "#96de7a" },
+        style = { link = "DiagnosticOk" },
         get_value = function() return tostring(os.date "%m/%d/%y %H:%M") end,
         key = prefix .. "d",
         on_add = function(todo_item) require("checkmate").set_todo_state(todo_item, "checked") end,

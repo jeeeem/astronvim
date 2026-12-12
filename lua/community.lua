@@ -9,7 +9,6 @@ return {
   "AstroNvim/astrocommunity",
   -- import/override with your plugins folder
   { import = "astrocommunity.pack.rainbow-delimiter-indent-blankline" },
-  { import = "astrocommunity.pack.lua" },
   { import = "astrocommunity.pack.typescript-all-in-one" },
   { import = "astrocommunity.pack.spring-boot" },
   { import = "astrocommunity.pack.html-css" },
@@ -33,7 +32,7 @@ return {
 
   -- Completion
   -- { import = "astrocommunity.completion.avante-nvim" },
-  { import = "astrocommunity.completion.copilot-cmp" },
+  { import = "astrocommunity.completion.blink-copilot" },
   -- { import = "astrocommunity.completion.copilot-lua"},
   -- { import = "astrocommunity.completion.copilot-lua-cmp"},
 
@@ -50,7 +49,7 @@ return {
   { import = "astrocommunity.search.grug-far-nvim" },
 
   -- MARKDOWN
-  { import = "astrocommunity.markdown-and-latex.markdown-preview-nvim" },
+  -- { import = "astrocommunity.markdown-and-latex.markdown-preview-nvim" },
   -- { import = "astrocommunity.markdown-and-latex.markview-nvim" },
   { import = "astrocommunity.markdown-and-latex.render-markdown-nvim" },
   -- { import = "astrocommunity.markdown-and-latex.peek-nvim" },
@@ -61,6 +60,9 @@ return {
   { import = "astrocommunity.motion.mini-move" },
   -- { import = "astrocommunity.motion.flash-nvim" },
   { import = "astrocommunity.motion.marks-nvim" },
+
+  -- SPLITS
+  { import = "astrocommunity.split-and-window.smart-splits-backend-zellij-lua" },
 
   -- GIT
   { import = "astrocommunity.git.blame-nvim" },
@@ -78,7 +80,6 @@ return {
   { import = "astrocommunity.programming-language-support.nvim-jqx" },
 
   -- COLORSCHEME
-  { import = "astrocommunity.colorscheme.catppuccin" },
 
   -- PROJECT
   -- { import = "astrocommunity.project.nvim-spectre" },
@@ -87,7 +88,6 @@ return {
   -- { import = "astrocommunity.scrolling.mini-animate" },
 
   -- RECIPE
-  { import = "astrocommunity.recipes.vscode" },
   { import = "astrocommunity.recipes.astrolsp-no-insert-inlay-hints" },
   -- { import = "astrocommunity.recipes.picker-lsp-mappings" },
   { import = "astrocommunity.recipes.heirline-vscode-winbar" },
@@ -100,12 +100,5 @@ return {
   -- { import = "astrocommunity.register.nvim-neoclip-lua" },
 
   -- THEMES
-  { import = "astrocommunity.colorscheme.tokyonight-nvim" },
-  { import = "astrocommunity.colorscheme.vscode-nvim" },
-  { import = "astrocommunity.colorscheme.dracula-nvim" },
-  { import = "astrocommunity.colorscheme.kanagawa-nvim" },
-  { import = "astrocommunity.colorscheme.kanagawa-paper-nvim" },
-  { import = "astrocommunity.colorscheme.nightfox-nvim" },
-  { import = "astrocommunity.colorscheme.onedarkpro-nvim" },
   { import = "astrocommunity.colorscheme.rose-pine" },
 }

@@ -4,6 +4,17 @@
 -- Configuration documentation can be found with `:h astrocore`
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
+
+-- "*"/"#" that search the word under the cursor with an offset to the cursor's place in it
+local function star(dir)
+  local line, col = vim.api.nvim_get_current_line(), vim.fn.col "." - 1
+  if vim.v.cascading or vim.fn.match(line:sub(col + 1), "^\\k") < 0 then return dir == "/" and "*" or "#" end
+  local start = vim.fn.searchpos("\\<", "bcn", vim.fn.line ".")[2] - 1
+  local off = vim.fn.strcharlen(line:sub(start + 1, col))
+  local word = vim.fn.escape(vim.fn.expand "<cword>", "\\" .. dir)
+  return ("%s\\<%s\\>%ss+%d\r"):format(dir, word, dir, off)
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -14,21 +25,9 @@ return {
       large_buf = { size = 1024 * 256, lines = 10000 }, -- set global limits for large files for disabling features like treesitter
       autopairs = true, -- enable autopairs at start
       cmp = true, -- enable completion at start
-      diagnostics = { -- diagnostic settings on startup
-        virtual_text = true, virtual_lines = true,
-        },
+      diagnostics = true, -- diagnostic mode on startup (virtual lines: community recipe)
       highlighturl = true, -- highlight URLs at start
       notifications = true, -- enable notifications at start
-    },
-    -- Diagnostics configuration (for vim.diagnostics.config({...})) when diagnostics are on
-    diagnostics = {
-      virtual_text = true,
-      virtual_lines = {
-        current_line = true,
-      },
-      underline = true,
-      update_in_insert = false,
-      severity_sort = true,
     },
     -- vim options can be configured here
     options = {
@@ -57,6 +56,24 @@ return {
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
+        ["<C-q>"] = false,
+
+        -- Esc clears Neovim 0.13 multicursors (built-in CTRL-L clashes with pane nav); otherwise a plain Esc
+        ["<Esc>"] = {
+          function()
+            local ns = vim.api.nvim_create_namespace "nvim.multicursor"
+            if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) == 0 then return "<Esc>" end
+            vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+            return ""
+          end,
+          expr = true,
+          desc = "Clear multicursors",
+        },
+
+        -- */# keep the cursor's column inside the word: on the "n" of "version", the next
+        -- "version" lands on its "n" too (search offset /pat/s+N, so n/N keep it as well)
+        ["*"] = { function() return star "/" end, expr = true, desc = "Next word match, same column" },
+        ["#"] = { function() return star "?" end, expr = true, desc = "Previous word match, same column" },
 
         -- mappings seen under group name "Buffer"
         ["<Leader>bd"] = {

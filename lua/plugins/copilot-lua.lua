@@ -4,7 +4,7 @@ local function has_words_before()
 end
 
 local function bool2str(bool) return bool and "on" or "off" end
-local copilot = require "copilot.suggestion"
+local copilot = setmetatable({}, { __index = function(_, k) return require("copilot.suggestion")[k] end }) -- lazy: no load at spec import
 local function copilot_action(action)
   return function()
     if copilot.is_visible() then
@@ -94,7 +94,7 @@ return {
   },
   specs = {
     {
-      "Saghen/blink.cmp",
+      "saghen/blink.cmp",
       optional = true,
       opts = function(_, opts)
         vim.api.nvim_create_autocmd("User", {
@@ -147,17 +147,7 @@ return {
         -- opts.keymap["<C-L>"] = { copilot_action "accept_word" }
         -- opts.keymap["<C-q>"] = { copilot_action "dismiss" }
         -- opts.keymap["<C-]>"] = { copilot_action "dismiss" }
-        opts.sources.providers.copilot = {
-          name = "copilot",
-          module = "blink.compat.source",
-          transform_items = function(ctx, items)
-            for _, item in ipairs(items) do
-              item.kind_icon = ""
-              item.kind_name = "Copilot"
-            end
-            return items
-          end,
-        }
+        -- copilot completion source comes from astrocommunity.completion.blink-copilot
       end,
     },
   },
