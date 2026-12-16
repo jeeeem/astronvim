@@ -22,6 +22,7 @@ local FRAMES, DELAY = 48, 60
 -- letters are its text colour. Other themes: the same ramp built from highlight groups.
 -- Cells store palette indices: 1..15 fire heat, 16 letters.
 local function rgb(c)
+  if type(c) == "table" then return c end -- already converted (hl() fallback path)
   if type(c) == "string" then
     return { tonumber(c:sub(2, 3), 16), tonumber(c:sub(4, 5), 16), tonumber(c:sub(6, 7), 16) }
   end
